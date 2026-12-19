@@ -163,6 +163,18 @@
     font-weight: 600;
   }
 
+  /* Wide project card with a dashboard gallery */
+  .card-wide { grid-column: 1 / -1; }
+  .gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .gallery figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .gallery .card-media { height: auto; aspect-ratio: 17 / 9; }
+  .gallery figcaption { font-size: 13px; line-height: 1.55; color: var(--muted); }
+  .gallery figcaption strong { font-weight: 600; color: var(--ink); }
+  .findings { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+  @media (min-width: 720px) {
+    .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
   /* Timeline rows (experience, education) */
   .rows { border-bottom: 1px solid var(--line); }
   .row {
@@ -263,6 +275,32 @@
     </div>
 
     <div class="grid">
+
+      <article id="capstone" class="card card-wide">
+        <div class="gallery">
+          <figure>
+            <a class="card-media" href="./assets/capstone/current_tech_usage.pdf" target="_blank" rel="noopener"><img src="./assets/capstone/current_tech_usage.png" alt="Bar charts of the top 10 programming languages and databases developers currently use, with a word cloud of platforms and a bubble chart of web frameworks" loading="lazy"></a>
+            <figcaption><strong>Current Technology Usage:</strong> top languages, databases, platforms and web frameworks in use</figcaption>
+          </figure>
+          <figure>
+            <a class="card-media" href="./assets/capstone/future_tech_trends.pdf" target="_blank" rel="noopener"><img src="./assets/capstone/future_tech_trends.png" alt="Bar charts of the top 10 programming languages and databases developers want to work with, with a treemap of platforms and a bubble chart of web frameworks" loading="lazy"></a>
+            <figcaption><strong>Future Technology Trends:</strong> what developers want to work with next</figcaption>
+          </figure>
+          <figure>
+            <a class="card-media" href="./assets/capstone/demographics.pdf" target="_blank" rel="noopener"><img src="./assets/capstone/demographics.png" alt="Pie chart of respondent ages, world map of respondents by country, line chart of education levels and stacked bar chart of education level by age group" loading="lazy"></a>
+            <figcaption><strong>Demographics:</strong> age, country and education of respondents</figcaption>
+          </figure>
+        </div>
+        <p class="tag">IBM Cognos Analytics · Data Visualization · IBM Data Analyst Capstone</p>
+        <h3>Stack Overflow Developer Survey Dashboards</h3>
+        <p class="card-body">Analyzed Stack Overflow Developer Survey data to answer three questions: which technologies developers use today, which they want to learn next, and who the respondents are. Built 3 interactive dashboards with 12 visualizations in IBM Cognos Analytics.</p>
+        <ul class="card-body findings">
+          <li>PostgreSQL is the #1 database both in use (11,514 respondents) and in demand (12,193).</li>
+          <li>Rust and Go are in the top 10 languages developers want to learn but not the top 10 they currently use, which suggests rising demand.</li>
+          <li>25–34-year-olds are the largest group (41.3%), the U.S. has the most respondents (3,441), and a bachelor's degree is the most common education level (8,629).</li>
+        </ul>
+        <p class="stack">IBM Cognos Analytics · Data cleaning · Data visualization · Dashboard design</p>
+      </article>
 
       <article class="card">
         <div class="card-media"><img src="./images/screenguide.png" alt="ScreenGuide start screen: Show your screen. Learn by doing."></div>
